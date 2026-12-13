@@ -552,7 +552,7 @@ final class Director {
                 d.setPersistent(false);
                 Quaternionf q = new Quaternionf().rotateY((float) (-ang + Math.PI / 2)).rotateX((float) (-Math.PI / 2));
                 float sc = (float) (3.2 * f.sc);
-                d.setTransformation(new Transformation(new Vector3f(), q, new Vector3f(sc, sc, sc), new AxisAngle4f()));
+                d.setTransformation(new Transformation(new Vector3f(), q, new Vector3f(sc, sc, sc), new Quaternionf()));
                 d.setTextOpacity((byte) 26);
             });
             runes.add(e);
@@ -588,7 +588,7 @@ final class Director {
             Quaternionf q = new Quaternionf().rotateXYZ((float) (rnd.nextDouble() * 0.9), (float) (rnd.nextDouble() * 1.6), (float) (rnd.nextDouble() * 0.9));
             d.setInterpolationDelay(0);
             d.setInterpolationDuration(40);
-            d.setTransformation(new Transformation(new Vector3f(-s / 2, (float) st[0], -s / 2), q, new Vector3f(s, s, s), new AxisAngle4f()));
+            d.setTransformation(new Transformation(new Vector3f(-s / 2, (float) st[0], -s / 2), q, new Vector3f(s, s, s), new Quaternionf()));
         }
     }
 
