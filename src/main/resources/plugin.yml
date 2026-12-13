@@ -1,0 +1,26 @@
+name: NetherEvent
+version: 1.0.0
+main: de.candycraft.netherevent.NetherEvent
+api-version: '1.21'
+description: Cinematic Nether opening live event
+commands:
+  start:
+    description: Starts a server event
+    usage: /start netherevent
+    permission: netherevent.admin
+  seteventportal:
+    description: Selects the Nether portal you are looking at as the event center
+    usage: /seteventportal
+    permission: netherevent.admin
+  eventportaltool:
+    description: Gives you the portal selection wand
+    usage: /eventportaltool
+    permission: netherevent.admin
+  netherevent:
+    description: Nether event admin commands
+    usage: /netherevent <stop|status|reset|seal|unseal>
+    permission: netherevent.admin
+permissions:
+  netherevent.admin:
+    description: Allows controlling the Nether event
+    default: op

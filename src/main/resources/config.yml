@@ -1,0 +1,16 @@
+# ===== NetherEvent =====
+# Nether portals are blocked until the event has finished.
+seal-nether: true
+
+# Who watches the cinematic? all = every online player
+viewers: all
+
+# Size of the hologram countdown above the portal (increase if it looks too small)
+countdown-scale: 5.0
+
+# Resource pack (cinematic fonts, overlays, sound). Must be publicly reachable.
+resourcepack:
+  enabled: true
+  url: "https://raw.githubusercontent.com/minocappuzzino-byte/CandyCraft-Drops/main/NetherEvent-Pack.zip"
+  sha1: "734e7f1b9f109bc893df1d7853576f9103137b10"
+  required: true
