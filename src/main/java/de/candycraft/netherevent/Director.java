@@ -1,4 +1,4 @@
-package de.candycraft.netherevent;
+    package de.candycraft.netherevent;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
@@ -57,6 +57,7 @@ final class Director {
     private static final Key SUB_FONT = Key.key("nether", "subtitle");
     private static final Key CD_FONT = Key.key("nether", "countdown");
     private static final Key RUNE_FONT = Key.key("nether", "runes");
+    private static final Key TITLE_FONT = Key.key("nether", "title");
     private static final int END = S(139);
 
     private final NetherEvent plugin;
@@ -178,6 +179,7 @@ final class Director {
         p.sendActionBar(Component.empty());
         p.removePotionEffect(PotionEffectType.NAUSEA);
         p.removePotionEffect(PotionEffectType.DARKNESS);
+        p.removePotionEffect(PotionEffectType.BLINDNESS);
         p.resetPlayerTime();
         p.resetPlayerWeather();
         if (s != null) {
@@ -482,6 +484,11 @@ final class Director {
         // 1:10 Nether
         cue(S(70), () -> { enterNether(); play("event.nether", 0.95f, Sound.Source.MUSIC); removeOverworldFx(); });
         // 2:05 Schwarz, letzter Schlag, Text
+        cue(S(124.5), () -> {
+            PotionEffect blind = new PotionEffect(PotionEffectType.BLINDNESS, 400, 0, false, false, false);
+            for (Player p : viewers) p.addPotionEffect(blind);
+            if (cam != null && cam.isValid()) cam.addPotionEffect(blind);
+        });
         cue(S(125), () -> voice(9));
         cue(S(126), () -> { stopAll(); play("event.final", 1.0f, Sound.Source.MASTER); });
         cue(S(129), this::showFinalTitle);
@@ -492,7 +499,14 @@ final class Director {
     private void voice(int i) { play("voice." + i, 1.0f, Sound.Source.VOICE); }
 
     private void showFinalTitle() {
-        Title title = Title.title(Overlay.finalTitle(),
+        String txt = "SEE YOU IN THE END.";
+        Component main = Component.empty();
+        for (int i = 0; i < txt.length(); i++) {
+            double k = i / (double) (txt.length() - 1);
+            int r = (int) Math.round(255 * (1 - k) + 175 * k), g = (int) Math.round(242 * (1 - k) + 95 * k);
+            main = main.append(Component.text(String.valueOf(txt.charAt(i))).font(TITLE_FONT).color(TextColor.color(r, g, 255)));
+        }
+        Title title = Title.title(main,
                 Component.text("The beginning has only just begun.").font(SUB_FONT).color(TextColor.color(220, 215, 235)),
                 Title.Times.times(Duration.ofMillis(2000), Duration.ofMillis(7000), Duration.ofMillis(1500)));
         for (Player p : viewers) p.showTitle(title);
@@ -772,3 +786,5 @@ final class Director {
         piece(fp, Material.NETHER_PORTAL, -2, 2, 0, 6, -1, 1);
     }
 }
+
+    
