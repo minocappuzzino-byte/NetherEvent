@@ -1,4 +1,4 @@
-package de.candycraft.netherevent;
+    package de.candycraft.netherevent;
 
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
@@ -38,9 +38,6 @@ final class Overlay {
         return of(sb.toString());
     }
 
-    /** Endtitel: schwarzer Hintergrund + Vignette + "SEE YOU IN THE END." */
-    static Component finalTitle() {
-        String s = black(7) + BACK + "\uE200" + BACK + PAD + "\uE300" + PAD;
-        return of(s);
-    }
 }
+
+    
