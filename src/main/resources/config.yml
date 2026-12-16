@@ -1,4 +1,4 @@
-# ===== NetherEvent =====
+    # ===== NetherEvent =====
 # Nether portals are blocked until the event has finished.
 seal-nether: true
 
@@ -11,6 +11,8 @@ countdown-scale: 5.0
 # Resource pack (cinematic fonts, overlays, sound). Must be publicly reachable.
 resourcepack:
   enabled: true
-  url:  "https://raw.githubusercontent.com/minocappuzzino-byte/NetherEvent/main/NetherEvent-Pack.zip"
-  sha1: "734e7f1b9f109bc893df1d7853576f9103137b10"
+  url: "https://raw.githubusercontent.com/minocappuzzino-byte/NetherEvent/main/NetherEvent-Pack.zip"
+  sha1: "d2992c991c1132a5ff67cfceaefca42acc7be24e"
   required: true
+
+    
